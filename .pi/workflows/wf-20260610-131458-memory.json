@@ -15,6 +15,10 @@
 		{
 			"text": "README as demo documentation|When documenting a demo project built on a framework/library (like pi-worker), structure the README to clearly distinguish \"what this demo actually does\" from \"what the framework makes possible.\" Use callout blocks (e.g., \"Note: This demo doesn't exercise these capabilities\") to avoid misleading readers about what's demonstrated vs what's available.",
 			"count": 1
+		},
+		{
+			"text": "For git history cleanup: squash commits with `git add -A && git reset --soft <root-commit> && git commit --amend` and clean stash with `git stash drop`. Verification files (`.pi/verifications/`) and session files (`.pi/sessions/`) are gitignored but may contain live API keys on disk — both should be scrubbed with a pattern-based script. Use prefix matching (first 6-10 chars of known key formats like `sk-or-v1-`, `AIzaSy`) rather than exact full-key matching to catch partial fragments.",
+			"count": 1
 		}
 	],
 	"gotchas": [
@@ -22,7 +26,7 @@
 		"pi-worker's getModel() has a strict union type for model IDs. When using models not in the type union (like OpenRouter-specific models), use `as any` cast — same pattern as the hello-agent example.",
 		"Nullish coalescing (??) vs empty string|Using `envVar ?? defaultValue` does NOT catch empty strings (\"\") — only null/undefined. When reading optional env vars, use `envVar?.trim() || defaultValue` instead to handle unset, empty, or whitespace-only values.",
 		"Verifier false positives on README changes|When editing documentation, verifiers may read stale/cached versions of files, causing false-positive CRITICAL flags about phantom content that was already removed. Always double-check with grep/sed before re-submitting. The Simplicity verifier often gives the most accurate file-level assessment since it re-reads the actual file.",
-		"[auto] Verification failure: ## CRITICAL\n- **`src/digest.test.ts` lines 162-172 — Dead code from incomplete refactoring**: A stale `mockImplementationOnce` call on line 162 and a `putSpy` variable on line 173 are immediately over"
+		"When scrubbing API keys from session logs, the current active session file gets continuously appended to during the conversation. Every time the assistant references the original key values (in thinking blocks or tool calls), those references get written to the session file. Must run scrub at the very end after all references are done, or use prefix-based pattern matching so the scrub script catches new leaks."
 	],
 	"decisions": [
 		"READme license declaration must match package.json. The project has no LICENSE file, so the sole authoritative license declaration is in package.json (ISC). The README should defer to package.json for license info."

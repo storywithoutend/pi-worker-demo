@@ -1,15 +1,21 @@
 {
 	"id": "wf-20260610-131458",
 	"name": "This workflow will be for this repo, which is setting up a demo. That highlights how to use the repository pi-worker to deploy an agentic workflow to Cloudflare. Additionally, it is also going to demo the workflow-extensions. This is the extension that has been installed in this repo. The goal of this demo is to create a Cloudflare worker that will check my subscribed channels in YouTube and then generate a summary for the videos that are new and had been uploaded in the last 24 hours. ",
-	"state": "implement",
+	"state": "compound",
 	"description": "This workflow will be for this repo, which is setting up a demo. That highlights how to use the repository pi-worker to deploy an agentic workflow to Cloudflare. Additionally, it is also going to demo the workflow-extensions. This is the extension that has been installed in this repo. The goal of this demo is to create a Cloudflare worker that will check my subscribed channels in YouTube and then generate a summary for the videos that are new and had been uploaded in the last 24 hours. ",
 	"planContent": "## Squash Plan\n\n### Summary\nKeep `.pi/sessions/` in `.gitignore` (already gitignored, session files are safe on disk). Squash all 14 commits into one clean commit so no sensitive data exists in git history.\n\n### Steps\n1. Stage all current changes (`git add -A`)\n2. Soft-reset to the initial root commit (`git reset --soft 3b9a183`)\n3. Amend into a single clean commit with a descriptive message\n4. Drop the orphaned stash (`git stash drop`)\n5. Verify no original API key fragments exist in committed/staged content (`git grep` across all revisions)\n\n### Files to modify\n- Only the squashed commit (no file content changes needed)\n\n### Verification\n- `git grep -n \"9dc9cba9126addf0de8ed32c8f093cf2b792d9e543f817aa61abb57988976736\\|AIzaSyALwXviUlGEgJhFZ4__GwpNmvDxka3LjW8\\|re_YMSLrw4A_GnE1V472mGhtgA6MLtNaB5dK\\|gimmegimme\" $(git rev-list --all) -- . 2>/dev/null` returns zero matches (searches all commits, not working tree files)\n- `git log --oneline` shows exactly 1 commit",
 	"verifyPlanResult": "Plan passed with notes:\n[openrouter/deepseek/deepseek-v4-flash] ✅ PASS (🔵2)\n## CRITICAL\n- None\n## WARNING\n- None\n## INFO\n- The plan does not mention rotating the compromised API keys on their respective services (OpenRouter, Google Cloud, Resend). The squash prevents future exposure via git history, but anyone who already cloned or fetched the repo may have the keys. A competent developer should rotate the keys as a separate step.\n- The squash leaves dangling objects in the object store. While they won't be pushed, a `git gc --prune=now` would purge them fully for completeness.\nVERDICT: PASS",
-	"retryCount": 1,
+	"retryCount": 0,
 	"completed": false,
 	"todos": [],
 	"activeTodoIndex": -1,
 	"startupPrepRequired": false,
 	"startupPrepNote": "",
-	"startupPrepLocked": false
+	"startupPrepLocked": false,
+	"compoundMemorySnapshot": {
+		"patterns": 4,
+		"gotchas": 5,
+		"decisions": 1
+	},
+	"compoundStep": 2
 }
