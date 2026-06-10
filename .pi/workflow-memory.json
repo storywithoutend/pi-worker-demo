@@ -1,0 +1,25 @@
+{
+	"conventions": [
+		"TypeScript with strict mode",
+		"Use vitest for unit testing",
+		"Use biome for linting and formatting",
+		"Bullet-tracing development: each phase produces a small testable slice of the application",
+		"Each phase of plan must include: what files are created/modified, how to test that phase, and references to relevant examples/docs",
+		"Production dependencies: pi-worker, @sinclair/typebox. Dev dependencies: typescript, wrangler, vitest, @biomejs/biome, @cloudflare/workers-types"
+	],
+	"rules": [],
+	"workflows": [],
+	"currentWork": [
+		{
+			"what": "[wf-20260610-131458] This workflow will be for this repo, which is setting up a demo. That highlights how to use the repository pi-worker to deploy an agentic workflow to Cloudflare. Additionally, it is also going to demo the workflow-extensions. This is the extension that has been installed in this repo. The goal of this demo is to create a Cloudflare worker that will check my subscribed channels in YouTube and then generate a summary for the videos that are new and had been uploaded in the last 24 hours. ",
+			"why": "Workflow in progress",
+			"startedAt": "2026-06-10"
+		}
+	],
+	"notes": [
+		"pi-worker reference at /Users/davidchu/projects/qaml-ai/pi-worker — check examples/hello-agent for minimal setup, examples/codegen-worker for Workflow + Agent composition, examples/terminal-agent for full-featured agent"
+	],
+	"patterns": [],
+	"gotchas": [],
+	"decisions": []
+}

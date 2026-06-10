@@ -1,0 +1,30 @@
+{
+	"patterns": [
+		{
+			"text": "When using Cloudflare Workers with AI/API dependencies, vendored local packages (via file: dependencies) work better than npm-published or external git references for self-contained repos. Build the package first, then reference the dist/ output.",
+			"count": 1
+		},
+		{
+			"text": "For Cloudflare Workers with cron triggers, pipeline ordering matters: always gate expensive/stateful operations on successful delivery. Email → markProcessed prevents data loss if delivery fails.",
+			"count": 1
+		},
+		{
+			"text": "Custom model via OpenRouter|When a model slug isn't in pi-ai's registry (e.g. deepseek/deepseek-v4-flash), construct a Model object manually with api:'openai-completions', provider:'openrouter', baseUrl:'https://openrouter.ai/api/v1', and the desired model id. The ?.trim() || default pattern is safer than ?? for env vars since empty strings bypass ??.",
+			"count": 1
+		},
+		{
+			"text": "README as demo documentation|When documenting a demo project built on a framework/library (like pi-worker), structure the README to clearly distinguish \"what this demo actually does\" from \"what the framework makes possible.\" Use callout blocks (e.g., \"Note: This demo doesn't exercise these capabilities\") to avoid misleading readers about what's demonstrated vs what's available.",
+			"count": 1
+		}
+	],
+	"gotchas": [
+		"When setting up a pi project, .pi/npm/ and .pi/bin/ should be gitignored — they contain npm cache and platform-specific binaries that shouldn't be tracked, even though other .pi/ config files (settings, workflow-settings, workflows, extensions) should be committed.",
+		"pi-worker's getModel() has a strict union type for model IDs. When using models not in the type union (like OpenRouter-specific models), use `as any` cast — same pattern as the hello-agent example.",
+		"Nullish coalescing (??) vs empty string|Using `envVar ?? defaultValue` does NOT catch empty strings (\"\") — only null/undefined. When reading optional env vars, use `envVar?.trim() || defaultValue` instead to handle unset, empty, or whitespace-only values.",
+		"Verifier false positives on README changes|When editing documentation, verifiers may read stale/cached versions of files, causing false-positive CRITICAL flags about phantom content that was already removed. Always double-check with grep/sed before re-submitting. The Simplicity verifier often gives the most accurate file-level assessment since it re-reads the actual file.",
+		"[auto] Verification failure: ## CRITICAL\n- **`src/digest.test.ts` lines 162-172 — Dead code from incomplete refactoring**: A stale `mockImplementationOnce` call on line 162 and a `putSpy` variable on line 173 are immediately over"
+	],
+	"decisions": [
+		"READme license declaration must match package.json. The project has no LICENSE file, so the sole authoritative license declaration is in package.json (ISC). The README should defer to package.json for license info."
+	]
+}

@@ -1,0 +1,9 @@
+.pi/auth.json
+.pi/npm/
+.pi/verifications/
+.pi/bin/
+.pi/sessions/
+node_modules
+.wrangler/
+.dev.vars
+.env

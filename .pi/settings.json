@@ -1,0 +1,9 @@
+{
+  "lastChangelogVersion": "0.79.0",
+  "packages": [
+    "npm:workflow-extension"
+  ],
+  "defaultProvider": "openrouter",
+  "defaultModel": "deepseek/deepseek-v4-flash",
+  "defaultThinkingLevel": "high"
+}

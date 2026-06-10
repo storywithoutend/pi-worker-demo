@@ -1,0 +1,35 @@
+{
+  "name": "daily-youtube-summary",
+  "version": "1.0.0",
+  "description": "Daily YouTube Summary Worker — fetches recent videos from subscribed channels, generates AI summaries, and emails a daily digest.",
+  "type": "module",
+  "scripts": {
+    "pi": "PI_CODING_AGENT_DIR=$PWD/.pi pi",
+    "pi:print": "PI_CODING_AGENT_DIR=$PWD/.pi pi -p",
+    "pi:session": "PI_CODING_AGENT_DIR=$PWD/.pi pi -c",
+    "test": "vitest run",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "search": "grep -rnF --exclude-dir=node_modules --exclude-dir=.git",
+    "scrubme": "node scripts/scrub.mjs"
+  },
+  "dependencies": {
+    "pi-worker": "file:./packages/pi-worker"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.3.14",
+    "@cloudflare/workers-types": "^4.20250313.0",
+    "typescript": "^5.7.3",
+    "vitest": "^4.1.0",
+    "wrangler": "^4.0.0"
+  },
+  "keywords": [
+    "cloudflare",
+    "workers",
+    "youtube",
+    "summary",
+    "pi"
+  ],
+  "author": "",
+  "license": "ISC"
+}

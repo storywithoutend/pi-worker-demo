@@ -1,0 +1,15 @@
+{
+  "name": "daily-youtube-summary",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-04-01",
+  "triggers": {
+    "crons": ["0 8 * * *"]
+  },
+  "kv_namespaces": [
+    {
+      "binding": "KV_VIDEOS",
+      "id": "bc98e8b1f2df4f70a91dd78d4c43e59d",
+      "preview_id": "22ed78322265473998f7fb31b85150aa"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+	"verifyTimeout": 120000,
+	"stages": {
+		"plan": {
+			"model": "openrouter/deepseek/deepseek-v4-flash",
+			"thinking": "high"
+		},
+		"implement": {
+			"model": "openrouter/deepseek/deepseek-v4-flash",
+			"thinking": "high"
+		},
+		"compound": {
+			"model": "openrouter/deepseek/deepseek-v4-flash",
+			"thinking": "high"
+		},
+		"search": {
+			"model": "openrouter/deepseek/deepseek-v4-flash",
+			"thinking": "high"
+		},
+		"verify": {
+			"models": [
+				"openrouter/deepseek/deepseek-v4-flash"
+			],
+			"thinking": "high"
+		}
+	},
+	"git": {
+		"enabled": true,
+		"commitPerTodo": true,
+		"pushPerTodo": false,
+		"pushOnComplete": false,
+		"requireCleanStart": true,
+		"useWorkflowBranch": true,
+		"useWorkflowWorktree": true
+	},
+	"preflight": {
+		"enabled": true,
+		"commands": [],
+		"timeout": 60
+	},
+	"maxRetries": 5
+}
