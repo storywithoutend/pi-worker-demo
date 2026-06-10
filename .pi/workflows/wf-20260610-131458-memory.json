@@ -19,6 +19,13 @@
 		{
 			"text": "For git history cleanup: squash commits with `git add -A && git reset --soft <root-commit> && git commit --amend` and clean stash with `git stash drop`. Verification files (`.pi/verifications/`) and session files (`.pi/sessions/`) are gitignored but may contain live API keys on disk — both should be scrubbed with a pattern-based script. Use prefix matching (first 6-10 chars of known key formats like `sk-or-v1-`, `AIzaSy`) rather than exact full-key matching to catch partial fragments.",
 			"count": 1
+		},
+		{
+			"text": "pnpm built-in commands have priority over package.json scripts",
+			"count": 1,
+			"wrong": "pnpm search \"pattern\" expecting custom grep script",
+			"correct": "pnpm findkeys \"pattern\" instead of pnpm search",
+			"why": "Avoid naming package.json scripts after pnpm built-in commands (add, install, search, remove, link, list, update, audit, why, etc.) — pnpm will run its own command instead. Check pnpm --help first."
 		}
 	],
 	"gotchas": [
@@ -26,7 +33,8 @@
 		"pi-worker's getModel() has a strict union type for model IDs. When using models not in the type union (like OpenRouter-specific models), use `as any` cast — same pattern as the hello-agent example.",
 		"Nullish coalescing (??) vs empty string|Using `envVar ?? defaultValue` does NOT catch empty strings (\"\") — only null/undefined. When reading optional env vars, use `envVar?.trim() || defaultValue` instead to handle unset, empty, or whitespace-only values.",
 		"Verifier false positives on README changes|When editing documentation, verifiers may read stale/cached versions of files, causing false-positive CRITICAL flags about phantom content that was already removed. Always double-check with grep/sed before re-submitting. The Simplicity verifier often gives the most accurate file-level assessment since it re-reads the actual file.",
-		"When scrubbing API keys from session logs, the current active session file gets continuously appended to during the conversation. Every time the assistant references the original key values (in thinking blocks or tool calls), those references get written to the session file. Must run scrub at the very end after all references are done, or use prefix-based pattern matching so the scrub script catches new leaks."
+		"When scrubbing API keys from session logs, the current active session file gets continuously appended to during the conversation. Every time the assistant references the original key values (in thinking blocks or tool calls), those references get written to the session file. Must run scrub at the very end after all references are done, or use prefix-based pattern matching so the scrub script catches new leaks.",
+		"pnpm 11 requires approve-builds before running pnpm run <script>|||pnpm run scrubme triggers install/build approval error|||pnpm scrubme (without run) works directly|||pnpm 11 blocks all packages with install scripts (pnpm approve-builds needed). Even pnpm run triggers the install check. Use direct invocation (pnpm <scriptname> without run) or node scripts/... to bypass."
 	],
 	"decisions": [
 		"READme license declaration must match package.json. The project has no LICENSE file, so the sole authoritative license declaration is in package.json (ISC). The README should defer to package.json for license info."

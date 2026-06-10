@@ -10,7 +10,7 @@
     "test": "vitest run",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "search": "grep -rnF --exclude-dir=node_modules --exclude-dir=.git",
+    "findkeys": "grep -rnF --exclude-dir=node_modules --exclude-dir=.git",
     "scrubme": "node scripts/scrub.mjs"
   },
   "dependencies": {

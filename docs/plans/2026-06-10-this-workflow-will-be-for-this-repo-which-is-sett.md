@@ -4,21 +4,4 @@ date: 2026-06-10
 workflow: true
 ---
 
-## Squash Plan
-
-### Summary
-Keep `.pi/sessions/` in `.gitignore` (already gitignored, session files are safe on disk). Squash all 14 commits into one clean commit so no sensitive data exists in git history.
-
-### Steps
-1. Stage all current changes (`git add -A`)
-2. Soft-reset to the initial root commit (`git reset --soft 3b9a183`)
-3. Amend into a single clean commit with a descriptive message
-4. Drop the orphaned stash (`git stash drop`)
-5. Verify no original API key fragments exist in committed/staged content (`git grep` across all revisions)
-
-### Files to modify
-- Only the squashed commit (no file content changes needed)
-
-### Verification
-- `git grep -n "9dc9cba9126addf0de8ed32c8f093cf2b792d9e543f817aa61abb57988976736\|AIzaSyALwXviUlGEgJhFZ4__GwpNmvDxka3LjW8\|re_YMSLrw4A_GnE1V472mGhtgA6MLtNaB5dK\|gimmegimme" $(git rev-list --all) -- . 2>/dev/null` returns zero matches (searches all commits, not working tree files)
-- `git log --oneline` shows exactly 1 commit
+Rename `search` script to `findkeys` in package.json to avoid conflict with pnpm's built-in `pnpm search` command.
